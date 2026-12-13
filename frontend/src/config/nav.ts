@@ -1,4 +1,4 @@
-import { LayoutDashboard, type LucideIcon } from "lucide-react";
+import { LayoutDashboard, ShieldAlert, type LucideIcon } from "lucide-react";
 
 export interface NavItem {
   href: string;
@@ -9,6 +9,7 @@ export interface NavItem {
 /** Each feature adds its own entry, so navigation never points at a missing page. */
 export const NAV: NavItem[] = [
   { href: "/", label: "Overview", icon: LayoutDashboard },
+  { href: "/alerts", label: "Fraud alerts", icon: ShieldAlert },
 ];
 
 export const hasRoute = (href: string) => NAV.some((item) => item.href === href);
