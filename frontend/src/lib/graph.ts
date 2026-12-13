@@ -97,3 +97,14 @@ export function layout(ids: string[], clustered = true): Map<string, { x: number
   for (let i = 0; i < 260; i++) simulation.tick();
   return new Map(nodes.map((n) => [n.id, { x: Math.round(n.x!), y: Math.round(n.y!) }]));
 }
+
+/** Devices and identifiers this entity uses that other entities also use. */
+export function sharedWith(id: string) {
+  const isLink = (r: Relationship) => r.type === "USES_DEVICE" || r.type === "SHARES_IDENTIFIER";
+  return RELATIONSHIPS.filter((r) => isLink(r) && r.source === id)
+    .map((r) => ({
+      via: r.target,
+      others: RELATIONSHIPS.filter((o) => isLink(o) && o.target === r.target && o.source !== id).map((o) => o.source),
+    }))
+    .filter((s) => s.others.length > 0);
+}
