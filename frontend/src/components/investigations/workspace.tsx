@@ -71,8 +71,8 @@ export function Workspace({ caseId }: { caseId: string }) {
       />
       <Workflow status={current.status} onChange={(s) => setCaseStatus(current.id, s)} />
 
-      <div className="grid gap-4 xl:grid-cols-3">
-        <div className="space-y-4 xl:col-span-2">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
+        <div className="min-w-0 space-y-4 xl:col-span-2">
           <Panel title="Investigation summary">
             <div className="mb-3 flex flex-wrap items-center gap-2">
               <RiskScore score={view.riskScore} />
@@ -128,7 +128,7 @@ export function Workspace({ caseId }: { caseId: string }) {
           </Panel>
 
           <Panel title="Connected entities" description="Accounts, devices, merchants and identifiers linked to this case">
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {GROUPS.map(([title, types]) => {
                 const members = entities.filter((e) => types.includes(e.type));
                 return (
@@ -167,7 +167,7 @@ export function Workspace({ caseId }: { caseId: string }) {
           </Panel>
         </div>
 
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           <Panel title="Recommended next steps">
             <ul className="space-y-2">
               {view.nextSteps.map((step) => (
