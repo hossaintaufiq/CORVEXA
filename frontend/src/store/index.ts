@@ -82,6 +82,7 @@ export interface CorvexaState {
   assignCase: (caseId: string, analystId?: string) => void;
   addCaseNote: (caseId: string, text: string) => void;
   attachAlerts: (caseId: string, alertIds: string[]) => void;
+  toggleStep: (caseId: string, step: string) => void;
 
   logInspection: (entityId: string) => void;
   updateSettings: (patch: Partial<Settings>) => void;
@@ -228,6 +229,15 @@ export const useStore = create<CorvexaState>()(
             entityIds: [...new Set([...current.entityIds, ...fresh.flatMap((a) => a.entityIds)])],
           });
           log("case", "Alerts attached", caseId, fresh.map((a) => a.id).join(", "));
+        },
+
+        toggleStep: (caseId, step) => {
+          const current = get().cases.find((c) => c.id === caseId);
+          if (!current) return;
+          const done = current.completedSteps ?? [];
+          const has = done.includes(step);
+          patchCase(caseId, { completedSteps: has ? done.filter((s) => s !== step) : [...done, step] });
+          log("investigation", has ? "Step reopened" : "Step completed", caseId, step);
         },
 
         logInspection: (entityId) => {

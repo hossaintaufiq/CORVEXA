@@ -1,4 +1,4 @@
-import { LayoutDashboard, ShieldAlert, type LucideIcon } from "lucide-react";
+import { FolderSearch, LayoutDashboard, ShieldAlert, type LucideIcon } from "lucide-react";
 
 export interface NavItem {
   href: string;
@@ -10,6 +10,7 @@ export interface NavItem {
 export const NAV: NavItem[] = [
   { href: "/", label: "Overview", icon: LayoutDashboard },
   { href: "/alerts", label: "Fraud alerts", icon: ShieldAlert },
+  { href: "/investigations", label: "Investigation workspace", icon: FolderSearch },
 ];
 
 export const hasRoute = (href: string) => NAV.some((item) => item.href === href);
