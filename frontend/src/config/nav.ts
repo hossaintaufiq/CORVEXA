@@ -1,4 +1,4 @@
-import { FolderSearch, ArrowLeftRight, LayoutDashboard, ShieldAlert, Users, Waypoints, type LucideIcon } from "lucide-react";
+import { FolderSearch, ArrowLeftRight, ChartColumn, LayoutDashboard, ShieldAlert, Users, Waypoints, type LucideIcon } from "lucide-react";
 
 export interface NavItem {
   href: string;
@@ -14,6 +14,7 @@ export const NAV: NavItem[] = [
   { href: "/graph", label: "Graph explorer", icon: Waypoints },
   { href: "/transactions", label: "Transactions", icon: ArrowLeftRight },
   { href: "/entities", label: "Entity intelligence", icon: Users },
+  { href: "/analytics", label: "Risk analytics", icon: ChartColumn },
 ];
 
 export const hasRoute = (href: string) => NAV.some((item) => item.href === href);
