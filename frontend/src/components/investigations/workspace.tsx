@@ -4,6 +4,7 @@ import { CircleCheck, CircleHelp, CircleMinus } from "lucide-react";
 import { AnalystSelect } from "@/components/common/analyst-select";
 import { Notes } from "@/components/common/notes";
 import { EmptyState, Fields, Mono, PageHeader, Panel, RiskScore, SeverityBadge, SimulatedNote, StatusBadge, Tag, TextLink } from "@/components/common/ui";
+import { GraphPreview } from "@/components/graph/graph-preview";
 import { Checkbox } from "@/components/ui/checkbox";
 import { SERIES } from "@/config/theme";
 import { ENTITIES, getTransaction, RELATIONSHIPS } from "@/data/mock";
@@ -126,6 +127,12 @@ export function Workspace({ caseId }: { caseId: string }) {
               </div>
             )}
           </Panel>
+
+          {entities.length > 0 && (
+            <Panel title="Case network">
+              <GraphPreview ids={entities.map((e) => e.id)} focus={own[0]?.entityIds[0]} />
+            </Panel>
+          )}
 
           <Panel title="Connected entities" description="Accounts, devices, merchants and identifiers linked to this case">
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
