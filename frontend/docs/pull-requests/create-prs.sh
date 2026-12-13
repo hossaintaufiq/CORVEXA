@@ -18,10 +18,12 @@ for entry in \
   08-model-performance:corvexa-model-performance \
   09-case-management:corvexa-case-management \
   10-audit-settings:corvexa-audit-settings \
-  11-frontend-polish:corvexa-frontend-polish
+  11-frontend-polish:corvexa-frontend-polish \
+  12-recruiter-readme:recruiter-readme
 do
   doc="${entry%%:*}.md"
   branch="feat/${entry#*:}"
+  case "$doc" in 12-*) branch="docs/${entry#*:}" ;; esac
   if [ -n "$(gh pr list --repo "$REPO" --head "$branch" --json number --jq '.[].number')" ]; then
     echo "exists: $branch"
   else
