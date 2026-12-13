@@ -74,7 +74,7 @@ export function DataTable<T>({
                   key={c.key}
                   scope="col"
                   aria-sort={sort?.key === c.key ? (sort.desc ? "descending" : "ascending") : undefined}
-                  className={cn("px-3 py-2 text-xs font-medium whitespace-nowrap text-muted-foreground", c.align === "right" && "text-right", c.optional && "hidden xl:table-cell")}
+                  className={cn("px-3 py-2 text-xs font-medium whitespace-nowrap text-muted-foreground", c.align === "right" && "text-right", c.optional && "hidden 2xl:table-cell")}
                 >
                   {c.sortValue ? (
                     <button
@@ -110,7 +110,7 @@ export function DataTable<T>({
                   className={cn("border-b border-border/60 last:border-0", onRowClick && "cursor-pointer transition-colors hover:bg-raised", selectedKey === key && "bg-accent")}
                 >
                   {columns.map((c) => (
-                    <td key={c.key} className={cn("px-3 align-middle", compact ? "py-1" : "py-2.5", c.align === "right" && "text-right", c.optional && "hidden xl:table-cell")}>
+                    <td key={c.key} className={cn("px-3 align-middle", compact ? "py-1" : "py-2.5", c.align === "right" && "text-right", c.optional && "hidden 2xl:table-cell")}>
                       {c.render(row)}
                     </td>
                   ))}

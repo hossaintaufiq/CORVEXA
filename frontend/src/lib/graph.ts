@@ -88,9 +88,9 @@ export function layout(ids: string[], clustered = true): Map<string, { x: number
   const present = new Set(ids);
   const links = RELATIONSHIPS.filter((r) => present.has(r.source) && present.has(r.target)).map((r) => ({ source: r.source, target: r.target }));
   const simulation = forceSimulation(nodes)
-    .force("link", forceLink<Datum, { source: string; target: string }>(links).id((d) => d.id).distance(90).strength(clustered ? 0.12 : 0.5))
+    .force("link", forceLink<Datum, { source: string; target: string }>(links).id((d) => d.id).distance(115).strength(clustered ? 0.12 : 0.5))
     .force("charge", forceManyBody().strength(-260).distanceMax(450))
-    .force("collide", forceCollide(46))
+    .force("collide", forceCollide(58))
     .force("x", forceX<Datum>((d) => d.cx).strength(clustered ? 0.16 : 0.08))
     .force("y", forceY<Datum>((d) => d.cy).strength(clustered ? 0.16 : 0.1))
     .stop();

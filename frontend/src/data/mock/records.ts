@@ -95,6 +95,15 @@ export const SEED_CASES: Case[] = CASE_SPECS.map(
   },
 );
 
+// An alert inside a case shares that case's status and owner.
+for (const c of SEED_CASES) {
+  for (const alert of SEED_ALERTS.filter((a) => c.alertIds.includes(a.id))) {
+    alert.status = c.status;
+    alert.assigneeId = c.assigneeId;
+    alert.reviewed = c.status === "resolved" || c.status === "closed";
+  }
+}
+
 const events: Omit<AuditEvent, "id">[] = [];
 const add = (
   timestamp: string, actorId: string, category: AuditCategory,
