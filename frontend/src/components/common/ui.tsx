@@ -5,6 +5,7 @@ import { Inbox, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "cn";
 import type { Severity, TransactionStatus, WorkflowStatus } from "@/types";
+import { hasRoute } from "@/config/nav";
 import { SEVERITY_COLOR } from "@/config/theme";
 import { severityOf } from "@/lib/domain";
 import { titleCase } from "@/lib/format";
@@ -92,11 +93,15 @@ export const Mono = ({ children, className }: { children: ReactNode; className?:
   <span className={cn("font-mono text-[12.5px] whitespace-nowrap", className)}>{children}</span>
 );
 
-export const TextLink = ({ href, children, className }: { href: string; children: ReactNode; className?: string }) => (
-  <Link href={href} className={cn("text-primary underline-offset-4 hover:underline", className)}>
-    {children}
-  </Link>
-);
+/** Renders plain text when the target page does not exist, so there are no dead links. */
+export function TextLink({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
+  if (!hasRoute(`/${href.split(/[/?]/)[1]}`)) return <span className={className}>{children}</span>;
+  return (
+    <Link href={href} onClick={(e) => e.stopPropagation()} className={cn("text-primary underline-offset-4 hover:underline", className)}>
+      {children}
+    </Link>
+  );
+}
 
 export function EmptyState({ title, hint, icon: Icon = Inbox, action }: { title: string; hint: string; icon?: LucideIcon; action?: ReactNode }) {
   return (
