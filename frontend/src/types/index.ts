@@ -106,6 +106,7 @@ export interface Case {
   createdAt: string;
   updatedAt: string;
   notes: Note[];
+  completedSteps?: string[];
 }
 
 export interface TimelineEntry {
