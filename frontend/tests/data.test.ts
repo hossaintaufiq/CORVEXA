@@ -39,6 +39,14 @@ describe("mock dataset", () => {
     }
   });
 
+  it("keeps alert status in step with its case", () => {
+    for (const c of SEED_CASES) {
+      for (const id of c.alertIds) {
+        expect(SEED_ALERTS.find((a) => a.id === id)!.status, `${c.id} ${id}`).toBe(c.status);
+      }
+    }
+  });
+
   it("keeps risk scores in range", () => {
     for (const { riskScore } of [...TRANSACTIONS, ...ENTITIES]) {
       expect(riskScore).toBeGreaterThanOrEqual(0);

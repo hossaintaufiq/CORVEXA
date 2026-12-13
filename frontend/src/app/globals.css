@@ -93,6 +93,9 @@
   scrollbar-color: #2a3b57 transparent;
 }
 
+.react-flow.dark {
+  --xy-background-color: transparent;
+}
 .react-flow__attribution {
   background: transparent !important;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 
 export function DetailDrawer({
@@ -8,9 +8,11 @@ export function DetailDrawer({
 }: {
   open: boolean; onClose: () => void; title: ReactNode; subtitle?: ReactNode; children: ReactNode; footer?: ReactNode;
 }) {
+  // Focus the panel itself, so opening it never jumps to a link halfway down.
+  const panel = useRef<HTMLDivElement>(null);
   return (
     <Sheet open={open} onOpenChange={(next) => !next && onClose()}>
-      <SheetContent className="gap-0 data-[side=right]:w-full data-[side=right]:sm:max-w-xl">
+      <SheetContent ref={panel} initialFocus={panel} className="outline-none gap-0 data-[side=right]:w-full data-[side=right]:sm:max-w-xl">
         <SheetHeader className="border-b pr-12">
           <SheetTitle>{title}</SheetTitle>
           {subtitle && <SheetDescription>{subtitle}</SheetDescription>}

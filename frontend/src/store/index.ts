@@ -253,7 +253,7 @@ export const useStore = create<CorvexaState>()(
         resetDemo: () => set({ ...seedData(), dateRange: { preset: "90d" } }),
       };
     },
-    { name: "corvexa-demo", version: 1, storage: createJSONStorage(() => localStorage), skipHydration: true },
+    { name: "corvexa-demo", version: 2, storage: createJSONStorage(() => localStorage), skipHydration: true },
   ),
 );
 
